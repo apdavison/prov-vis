@@ -16,7 +16,19 @@ RUN npm run build
 # production environment
 FROM docker-registry.ebrains.eu/neuralactivity/nginx:stable-alpine
 
+RUN sed -i 's/^user  nginx;/#user  nginx;/' /etc/nginx/nginx.conf && \
+    sed -i 's|/var/run/nginx.pid|/tmp/nginx.pid|' /etc/nginx/nginx.conf
+
 COPY deployment/nginx-app.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /prov-vis-app/dist /usr/share/nginx/html/prov-vis-app
-EXPOSE 80
+
+RUN chown -R 1001:0 /var/cache/nginx /var/log/nginx /etc/nginx/conf.d /usr/share/nginx/html && \
+    chmod -R g+w /var/cache/nginx /var/log/nginx /etc/nginx/conf.d /usr/share/nginx/html
+
+COPY deployment/docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
+EXPOSE 8080
+USER 1001
+ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]
