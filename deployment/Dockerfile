@@ -17,6 +17,6 @@ RUN npm run build
 FROM docker-registry.ebrains.eu/neuralactivity/nginx:stable-alpine
 
 COPY deployment/nginx-app.conf /etc/nginx/conf.d/default.conf
-COPY --from=dist /prov-vis-app/build /usr/share/nginx/html/prov-vis-app
+COPY --from=build /prov-vis-app/dist /usr/share/nginx/html/prov-vis-app
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
