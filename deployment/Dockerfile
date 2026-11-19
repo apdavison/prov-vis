@@ -17,7 +17,7 @@ RUN npm run build
 FROM docker-registry.ebrains.eu/neuralactivity/nginx:stable-alpine
 
 RUN sed -i 's/^user  nginx;/#user  nginx;/' /etc/nginx/nginx.conf && \
-    sed -i 's|/var/run/nginx.pid|/tmp/nginx.pid|' /etc/nginx/nginx.conf
+    sed -i 's|^pid .*|pid        /tmp/nginx.pid;|' /etc/nginx/nginx.conf
 
 COPY deployment/nginx-app.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /prov-vis-app/dist /usr/share/nginx/html/prov-vis-app
