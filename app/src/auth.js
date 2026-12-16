@@ -14,7 +14,9 @@ const YOUR_APP_SCOPES = 'team email profile';   // full list at https://iam.ebra
 export default function initAuth(main) {
     console.log('DOM content is loaded, initialising Keycloak client...');
     keycloak
-        .init({ flow: 'implicit' })
+        // Not the implicit flow: it returns the tokens in the redirect URL, which for users in
+        // many teams is too long for the IAM proxy (502 after signing in)
+        .init({ flow: 'standard', pkceMethod: 'S256' })
         .then(() => checkAuth(main))
         .catch(console.log);
 }
