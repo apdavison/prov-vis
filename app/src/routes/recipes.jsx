@@ -7,9 +7,8 @@ import RecipeTable from "../components/RecipeTable";
 import ProgressIndicator from "../components/ProgressIndicator";
 
 export async function loader() {
-  const recipesPromise = datastore.getRecipes(null, {});
-  //console.log(recipesPromise);
-  return defer({ recipes: recipesPromise });
+  const groupsPromise = datastore.getRecipeGroups();
+  return defer({ groups: groupsPromise });
 }
 
 function Recipes(props) {
@@ -21,10 +20,10 @@ function Recipes(props) {
 
       <React.Suspense fallback={<ProgressIndicator />}>
         <Await
-          resolve={data.recipes}
+          resolve={data.groups}
           errorElement={<p>Error loading workflow recipes.</p>}
         >
-          {(recipes) => <RecipeTable recipes={recipes} />}
+          {(groups) => <RecipeTable groups={groups} />}
         </Await>
       </React.Suspense>
     </div>

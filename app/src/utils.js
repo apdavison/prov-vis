@@ -25,4 +25,10 @@ function getDevelopersString(developers) {
     return names.join(", ")
   }
 
-export { fullName, getTimeStamp, getRecipeName, getDevelopersString }
+// Recipes in the shared "computation" space are treated as public;
+// those in a collab's space as private to that collab
+function isPublic(recipe) {
+    return recipe.project_id === "computation";
+}
+
+export { fullName, getTimeStamp, getRecipeName, getDevelopersString, isPublic }

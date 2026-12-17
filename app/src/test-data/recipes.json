@@ -24,7 +24,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/workflows/cwl-workflows",
     "version_identifier": "e342f813",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "bd3cf6ac-b66b-5051-891b-a88aad82478a",
+    "parent_name": "PSD (Power Spectral Density) Calculation Workflow with local copy of input file"
   },
   {
     "id": "ebe9cae4-7d28-4655-800b-530094293453",
@@ -56,7 +58,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/standardised-workflows/sc3_cwl/-/blob/f778dc8fb08f4757ec97ee64dcbb0ec28852a14c/steps/bucket_push_file.cwl",
     "version_identifier": "sc3-vf778dc8f",
-    "version_innovation": "This version was demonstrated at the HBP Summit 2023."
+    "version_innovation": "This version was demonstrated at the HBP Summit 2023.",
+    "parent_id": "ec03f86e-278a-5965-aeba-31993f7a0bbc",
+    "parent_name": "Push a folder to an EBRAINS Collaboratory Bucket"
   },
   {
     "id": "bf783996-2657-4a74-ba8d-185e0656dab6",
@@ -83,7 +87,9 @@
     "keywords": null,
     "location": null,
     "version_identifier": "v0.1",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "74e4569d-5173-5c50-8dba-f4df1a972fc8",
+    "parent_name": "Check whether two directories contain the same files"
   },
   {
     "id": "a2c18b3b-8455-497e-aa8a-126a5d40bc40",
@@ -110,7 +116,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/workflows/public-workflows/-/tree/main/CommandLineTools/download_KG_dataset",
     "version_identifier": "v0.1",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "b913e486-0c59-5104-a3f7-36f6bbb36f58",
+    "parent_name": "Download the data for a dataset identified by an EBRAINS KnowledgeGraph UUID."
   },
   {
     "id": "1768d516-7a10-4407-85cf-fef43dc5a680",
@@ -137,7 +145,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/workflows/public-workflows/-/tree/main/CommandLineTools/download_KG_model",
     "version_identifier": "v0.1",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "103483ff-df6f-5d3d-bdb0-8b70bd6900fe",
+    "parent_name": "Download the code for a model identified by an EBRAINS KnowledgeGraph UUID"
   },
   {
     "id": "f374525f-4565-4914-9e79-07189cb68740",
@@ -164,7 +174,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/standardised-workflows/sc3_cwl/-/blob/f778dc8fb08f4757ec97ee64dcbb0ec28852a14c/steps/plot_results.cwl",
     "version_identifier": "vf778dc8f",
-    "version_innovation": "This version was demonstrated at the HBP Summit 2023."
+    "version_innovation": "This version was demonstrated at the HBP Summit 2023.",
+    "parent_id": "1f66354f-3c85-5d7e-b5ca-292417ee062e",
+    "parent_name": "HBP Showcase 3: Plot results"
   },
   {
     "id": "27731e10-728b-4e5d-8149-4a9010c1ffdc",
@@ -201,7 +213,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/standardised-workflows/sc3_cwl/-/blob/f778dc8fb08f4757ec97ee64dcbb0ec28852a14c/steps/run_simulation.cwl",
     "version_identifier": "vf778dc8f",
-    "version_innovation": "This version was demonstrated at the HBP Summit 2023."
+    "version_innovation": "This version was demonstrated at the HBP Summit 2023.",
+    "parent_id": "7e805c69-8808-5852-957c-3d7714afb17b",
+    "parent_name": "HBP Showcase 3: Run simulation"
   },
   {
     "id": "bd71c7c0-c2bb-454a-8d18-12ef96f45cdd",
@@ -238,7 +252,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/standardised-workflows/sc3_cwl/-/tree/f778dc8fb08f4757ec97ee64dcbb0ec28852a14c",
     "version_identifier": "vf778dc8f",
-    "version_innovation": "This version was demonstrated at the HBP Summit 2023."
+    "version_innovation": "This version was demonstrated at the HBP Summit 2023.",
+    "parent_id": "0cae6373-e79c-51ff-83dd-c819657d9842",
+    "parent_name": "HBP Showcase 3: Workflow"
   },
   {
     "id": "06cd43c9-32b7-465f-b93c-fdc54977dcc8",
@@ -265,7 +281,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/workflows/cwl-workflows",
     "version_identifier": "1b13278f",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "84d974b0-06a8-5e9c-a6d2-d9719a061ff4",
+    "parent_name": "PSD (Power Spectral Density) Calculation Workflow with input file from Knowledge Graph"
   },
   {
     "id": "a82216ef-842e-4e41-8b74-72739ae0282e",
@@ -291,8 +309,10 @@
     "homepage": null,
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/technical-coordination/project-internal/workflows/cwl-workflows/-/tree/main/Workflows/PSD_workflow_smr_push_results_1",
-    "version_identifier": "1b13278f",
-    "version_innovation": null
+    "version_identifier": "1b13278f-cleaned",
+    "version_innovation": null,
+    "parent_id": "84d974b0-06a8-5e9c-a6d2-d9719a061ff4",
+    "parent_name": "PSD (Power Spectral Density) Calculation Workflow with input file from Knowledge Graph"
   },
   {
     "id": "2c4f3cd8-335d-49b7-b001-c8600ed49cac",
@@ -319,7 +339,9 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/workflows/public-workflows/-/tree/main/CommandLineTools/run_python_simulation",
     "version_identifier": "v0.1",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "c67b70b8-9bfc-58f9-ac06-dd6bee66cf34",
+    "parent_name": "Run a simulation script written in Python"
   },
   {
     "id": "3baadd82-bd19-4554-97b0-10e0f3000241",
@@ -346,6 +368,8 @@
     "keywords": null,
     "location": "https://gitlab.ebrains.eu/workflows/public-workflows/-/tree/main/CommandLineTools/compare_directories",
     "version_identifier": "v0.1",
-    "version_innovation": null
+    "version_innovation": null,
+    "parent_id": "67e6cf6f-22d5-56e3-b98f-e1ba55f585ed",
+    "parent_name": "Simple model verification"
   }
 ]

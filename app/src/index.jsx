@@ -69,6 +69,7 @@ const router = createBrowserRouter([
     path: "recipes/:recipeId",
     element: <Recipe />,
     loader: recipeLoader,
+    errorElement: <ErrorPage />,
   },
 
 ]);

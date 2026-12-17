@@ -53,6 +53,19 @@ function byName(obj1, obj2) {
   return 0;
 }
 
+function byVersionDescending(obj1, obj2) {
+  // newest release first; versions without a release date go last.
+  // Version labels are only a tie-breaker, since their formats vary (e.g. "v0.1" and "0.2")
+  if (obj1.release_date !== obj2.release_date) {
+    if (!obj1.release_date) return 1;
+    if (!obj2.release_date) return -1;
+    return obj1.release_date < obj2.release_date ? 1 : -1;
+  }
+  return (obj2.version_identifier || "").localeCompare(
+    obj1.version_identifier || "", undefined, { numeric: true }
+  );
+}
+
 class DataStore {
   constructor(baseUrl) {
     this.baseUrl = baseUrl;
@@ -153,32 +166,51 @@ class DataStore {
   async getRecipes(collabSpace, searchFilters) {
     if (USE_TEST_DATA) {
       await fakeNetwork("testdata");
-      const recipes = testDataRecipes.sort(byDate);
+      const recipes = testDataRecipes.sort(byName);
       console.log(recipes);
       return recipes;
     }
 
-    if (isAlmostEmpty(this.cache.recipes)) {
-      let url = baseUrl + "/recipes/";
+    // the cache may already hold some recipes, fetched individually for workflows
+    if (!this.allRecipesLoaded) {
+      // a large page size, so that the versions of a recipe are not split across pages
+      const params = { size: 1000, ...searchFilters };
       if (collabSpace) {
-        searchFilters.space = collabSpace;
+        params.space = collabSpace;
       }
-      if (searchFilters) {
-        const query_params = new URLSearchParams(searchFilters).toString();
-        url += "?" + query_params;
-      }
+      const url = baseUrl + "/recipes/?" + new URLSearchParams(params).toString();
       const config = this.get_request_config();
-      console.log("Getting workflow executions from " + url);
+      console.log("Getting workflow recipes from " + url);
       //return axios.get(url, config)
       const response = await fetch(url, config);
       const recipes = await response.json()
       for (const index in recipes) {
         this.cache.recipes[recipes[index].id] = recipes[index];
       }
+      this.allRecipesLoaded = true;
     }
     const recipeArray = Object.values(this.cache.recipes);
     console.log(recipeArray);
     return recipeArray.sort(byName);
+  }
+
+  async getRecipeGroups() {
+    // Group recipe versions by their parent WorkflowRecipe, newest version first
+    const recipes = await this.getRecipes(null, {});
+    const groups = {};
+    for (const recipe of recipes) {
+      const groupId = recipe.parent_id || recipe.id;
+      if (!groups[groupId]) {
+        groups[groupId] = { id: groupId, name: recipe.parent_name, versions: [] };
+      }
+      groups[groupId].versions.push(recipe);
+    }
+    const groupArray = Object.values(groups);
+    for (const group of groupArray) {
+      group.versions.sort(byVersionDescending);
+      group.name = group.name || group.versions[0].name;
+    }
+    return groupArray.sort(byName);
   }
 
   async getRecipe(recipeId) {

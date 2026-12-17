@@ -12,11 +12,18 @@ import {
 } from "@mui/material";
 import { fullName, getTimeStamp, getRecipeName } from "../utils";
 
+function recipeUrl(recipe) {
+  if (recipe.parent_id) {
+    return `/recipes/${recipe.parent_id}?version=${recipe.id}`;
+  }
+  return `/recipes/${recipe.id}`;
+}
+
 function RecipeLink(props) {
   const recipe_name = getRecipeName(props.recipe);
   if (props.recipe) {
     return (
-      <Link to={`/recipes/${props.recipe.id}`}>
+      <Link to={recipeUrl(props.recipe)}>
         {getRecipeName(props.recipe)}
       </Link>
     );
