@@ -24,7 +24,8 @@ function RecipeLink(props) {
   if (props.recipe) {
     return (
       <Link to={recipeUrl(props.recipe)}>
-        {getRecipeName(props.recipe)}
+        {props.recipe.parent_name || getRecipeName(props.recipe)}
+        {props.recipe.version_identifier && ` (${props.recipe.version_identifier})`}
       </Link>
     );
   } else {
