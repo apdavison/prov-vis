@@ -39,7 +39,9 @@ const theme = createTheme({
   }
 });
 
-const router = createBrowserRouter([
+// The routes are created by renderApp, after authentication: creating the router runs the
+// loaders for the current URL, and the loaders need the token
+const routes = [
   {
     path: "/",
     element: <Home />,
@@ -49,21 +51,25 @@ const router = createBrowserRouter([
     path: "workflows/",
     element: <Workflows />,
     loader: workflowsLoader,
+    errorElement: <ErrorPage />,
   },
   {
     path: "workflows/:workflowId",
     element: <Workflow />,
     loader: workflowLoader,
+    errorElement: <ErrorPage />,
   },
   {
     path: "workflows/:workflowId/graph",
     element: <WorkflowGraph />,
     loader: workflowLoader,
+    errorElement: <ErrorPage />,
   },
   {
     path: "recipes/",
     element: <Recipes />,
     loader: recipesLoader,
+    errorElement: <ErrorPage />,
   },
   {
     path: "recipes/:recipeId",
@@ -72,11 +78,12 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
   },
 
-]);
+];
 
 
 function renderApp(auth) {
   datastore.auth = auth;
+  const router = createBrowserRouter(routes);
   ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
       <ThemeProvider theme={theme}>

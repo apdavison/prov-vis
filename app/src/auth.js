@@ -73,6 +73,7 @@ function checkAuth(main) {
         }
         if (isAuthenticated) {
             console.log('...which is authenticated, starting business logic...');
+            sessionStorage.setItem("token", keycloak.token);
             return main(keycloak);
         }
     }

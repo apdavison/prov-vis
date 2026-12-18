@@ -111,6 +111,9 @@ class DataStore {
       console.log("Getting workflow executions from " + url);
       //return axios.get(url, config)
       const response = await fetch(url, config);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch workflow runs: ${response.status}`);
+      }
       const workflows = await response.json()
       console.log(workflows);
       const uniqueRecipeIds = [...new Set(
@@ -148,6 +151,13 @@ class DataStore {
       const config = this.get_request_config();
       console.log("Getting workflow from " + url);
       const response = await fetch(url, config);
+      if (!response.ok) {
+        throw new Error(
+          response.status === 404
+            ? "Workflow run not found"
+            : `Failed to fetch workflow run: ${response.status}`
+        );
+      }
       let workflow = await response.json();
       if (workflow.recipe_id) {
         workflow.recipe = await this.getRecipe(workflow.recipe_id);
@@ -183,6 +193,10 @@ class DataStore {
       console.log("Getting workflow recipes from " + url);
       //return axios.get(url, config)
       const response = await fetch(url, config);
+      if (!response.ok) {
+        // don't cache an error as if it were the list of recipes
+        throw new Error(`Failed to fetch recipes: ${response.status}`);
+      }
       const recipes = await response.json()
       for (const index in recipes) {
         this.cache.recipes[recipes[index].id] = recipes[index];
